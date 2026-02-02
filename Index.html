@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Tamper and Beans">
+    <title>Tamper and Beans</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #ffffff;
+            min-height: 100vh;
+            color: #212529;
+            padding-bottom: 80px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 32px;
+            padding: 32px 20px;
+            background: #212529;
+        }
+
+        h1 {
+            font-size: 36px;
+            color: #ffffff;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: #adb5bd;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .content-wrapper {
+            padding: 0 20px 20px 20px;
+        }
+
+        .tab-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+            margin-bottom: 32px;
+            border: 2px solid #212529;
+            margin: 0 20px 32px 20px;
+        }
+
+        .tab {
+            padding: 14px;
+            background: #ffffff;
+            border: none;
+            border-right: 2px solid #212529;
+            color: #212529;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tab:last-child {
+            border-right: none;
+        }
+
+        .tab.active {
+            background: #212529;
+            color: #ffffff;
+        }
+
+        .view {
+            display: none;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 2px solid #212529;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #212529;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #212529;
+            background: #ffffff;
+            color: #212529;
+            font-size: 16px;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #495057;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #adb5bd;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            background: #212529;
+            color: #ffffff;
+            border: 2px solid #212529;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:active {
+            background: #495057;
+            border-color: #495057;
+        }
+
+        .brew-item {
+            background: #ffffff;
+            border: 2px solid #212529;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .brew-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .brew-bean {
+            font-size: 18px;
+            font-weight: 700;
+            color: #212529;
+        }
+
+        .brew-date {
+            font-size: 12px;
+            color: #6c757d;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .brew-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .brew-detail {
+            font-size: 14px;
+        }
+
+        .brew-detail-label {
+            color: #6c757d;
+            margin-right: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+
+        .brew-notes {
+            font-size: 14px;
+            color: #495057;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 2px solid #e9ecef;
+            line-height: 1.5;
+        }
+
+        .rating {
+            display: flex;
+            gap: 4px;
+            margin-top: 12px;
+        }
+
+        .star {
+            color: #212529;
+            font-size: 14px;
+        }
+
+        .star.empty {
+            color: #dee2e6;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 48px 20px;
+            color: #6c757d;
+            background: #ffffff;
+            border: 2px solid #e9ecef;
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .bean-item {
+            background: #ffffff;
+            border: 2px solid #212529;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .bean-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #212529;
+            margin-bottom: 12px;
+        }
+
+        .bean-info {
+            font-size: 13px;
+            color: #495057;
+            margin-bottom: 6px;
+        }
+
+        .freshness-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border: 2px solid;
+            font-size: 11px;
+            font-weight: 700;
+            margin-top: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .freshness-peak {
+            background: #ffffff;
+            color: #28a745;
+            border-color: #28a745;
+        }
+
+        .freshness-good {
+            background: #ffffff;
+            color: #ffc107;
+            border-color: #ffc107;
+        }
+
+        .freshness-aging {
+            background: #ffffff;
+            color: #fd7e14;
+            border-color: #fd7e14;
+        }
+
+        .freshness-old {
+            background: #ffffff;
+            color: #6c757d;
+            border-color: #6c757d;
+        }
+
+        .days-since-roast {
+            font-size: 14px;
+            color: #212529;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        .bean-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 2px solid #e9ecef;
+        }
+
+        .bean-stat {
+            text-align: center;
+        }
+
+        .bean-stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #212529;
+        }
+
+        .bean-stat-label {
+            color: #6c757d;
+            margin-top: 4px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .delete-btn {
+            background: #ffffff;
+            color: #dc3545;
+            border: 2px solid #dc3545;
+            padding: 10px 16px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            margin-top: 16px;
+            transition: all 0.2s;
+        }
+
+        .delete-btn:active {
+            background: #dc3545;
+            color: #ffffff;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: #ffffff;
+            border: 2px solid #212529;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: #212529;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #6c757d;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .bean-summary {
+            background: #ffffff;
+            border: 2px solid #212529;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .bean-summary-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .bean-summary-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #212529;
+        }
+
+        .bean-summary-count {
+            font-size: 14px;
+            font-weight: 700;
+            color: #6c757d;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .bean-summary-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .summary-stat {
+            text-align: center;
+        }
+
+        .summary-stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #212529;
+        }
+
+        .summary-stat-label {
+            font-size: 10px;
+            color: #6c757d;
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .equipment-item {
+            background: #ffffff;
+            border: 2px solid #212529;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .equipment-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #212529;
+            margin-bottom: 8px;
+        }
+
+        .equipment-type {
+            font-size: 13px;
+            color: #6c757d;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .equipment-info {
+            font-size: 13px;
+            color: #495057;
+            margin-bottom: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Tamper and Beans</h1>
+            <div class="subtitle">Your beans history</div>
+        </header>
+
+        <div class="tab-bar">
+            <button class="tab active" onclick="switchTab('beans')">Beans</button>
+            <button class="tab" onclick="switchTab('log')">Log</button>
+            <button class="tab" onclick="switchTab('history')">History</button>
+            <button class="tab" onclick="switchTab('equipment')">Equipment</button>
+        </div>
+
+        <div class="content-wrapper">
+
+        <!-- Beans View -->
+        <div id="beans-view" class="view active">
+            <div class="card">
+                <form id="bean-form">
+                    <div class="form-group">
+                        <label for="bean-type">Bean Type</label>
+                        <select id="bean-type" required onchange="toggleOriginFields()">
+                            <option value="Single Origin">Single Origin</option>
+                            <option value="Blend">Blend</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bean-name">Bean Name</label>
+                        <input type="text" id="bean-name" placeholder="Ethiopia Yirgacheffe" required>
+                    </div>
+
+                    <div class="form-group" id="single-origin-field">
+                        <label for="bean-origin-select">Origin Country</label>
+                        <select id="bean-origin-select">
+                            <option value="">Select country...</option>
+                            <option value="Brazil">Brazil</option>
+                            <option value="Colombia">Colombia</option>
+                            <option value="Ethiopia">Ethiopia</option>
+                            <option value="Kenya">Kenya</option>
+                            <option value="Costa Rica">Costa Rica</option>
+                            <option value="Guatemala">Guatemala</option>
+                            <option value="Honduras">Honduras</option>
+                            <option value="Indonesia">Indonesia</option>
+                            <option value="Peru">Peru</option>
+                            <option value="Mexico">Mexico</option>
+                            <option value="Rwanda">Rwanda</option>
+                            <option value="Burundi">Burundi</option>
+                            <option value="Tanzania">Tanzania</option>
+                            <option value="Uganda">Uganda</option>
+                            <option value="Yemen">Yemen</option>
+                            <option value="Panama">Panama</option>
+                            <option value="El Salvador">El Salvador</option>
+                            <option value="Nicaragua">Nicaragua</option>
+                            <option value="Bolivia">Bolivia</option>
+                            <option value="Ecuador">Ecuador</option>
+                            <option value="Vietnam">Vietnam</option>
+                            <option value="India">India</option>
+                            <option value="Papua New Guinea">Papua New Guinea</option>
+                            <option value="Hawaii (USA)">Hawaii (USA)</option>
+                            <option value="Jamaica">Jamaica</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="blend-origin-field" style="display: none;">
+                        <label for="bean-origin-text">Origin / Blend Components</label>
+                        <input type="text" id="bean-origin-text" placeholder="e.g., Brazil & Colombia blend">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="roaster">Roaster</label>
+                        <input type="text" id="roaster" placeholder="Local Roastery" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="roast-date">Roast Date</label>
+                        <input type="date" id="roast-date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="roast-level">Roast Level</label>
+                        <select id="roast-level">
+                            <option value="Light">Light</option>
+                            <option value="Medium-Light">Medium-Light</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Medium-Dark">Medium-Dark</option>
+                            <option value="Dark">Dark</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bean-notes">Flavor Notes</label>
+                        <textarea id="bean-notes" placeholder="Floral, citrus, bright acidity..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">Add Bean</button>
+                </form>
+            </div>
+
+            <div id="beans-list"></div>
+        </div>
+
+        <!-- Log Brew View -->
+        <div id="log-view" class="view">
+            <div class="card">
+                <form id="brew-form">
+                    <div class="form-group">
+                        <label for="bean-select">Coffee Bean</label>
+                        <select id="bean-select" required>
+                            <option value="">Select a bean...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="grinder-select">Grinder</label>
+                        <select id="grinder-select">
+                            <option value="">Select a grinder...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dose">Dose (g)</label>
+                        <input type="number" id="dose" step="0.1" placeholder="18.0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="grind">Grind Setting</label>
+                        <input type="text" id="grind" placeholder="e.g., 15 on Niche" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="method">Brew Method</label>
+                        <select id="method">
+                            <option value="Espresso">Espresso</option>
+                            <option value="Pour Over">Pour Over</option>
+                            <option value="French Press">French Press</option>
+                            <option value="Aeropress">Aeropress</option>
+                            <option value="Moka Pot">Moka Pot</option>
+                            <option value="Cold Brew">Cold Brew</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rating">Rating</label>
+                        <select id="rating">
+                            <option value="5">⭐⭐⭐⭐⭐ Exceptional</option>
+                            <option value="4">⭐⭐⭐⭐ Great</option>
+                            <option value="3" selected>⭐⭐⭐ Good</option>
+                            <option value="2">⭐⭐ Okay</option>
+                            <option value="1">⭐ Poor</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Tasting Notes</label>
+                        <textarea id="notes" placeholder="Sweet, balanced, chocolatey finish..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">Log Brew</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- History View -->
+        <div id="history-view" class="view">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="total-brews">0</div>
+                    <div class="stat-label">Total Brews</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="avg-rating">-</div>
+                    <div class="stat-label">Avg Rating</div>
+                </div>
+            </div>
+            <div id="history-list"></div>
+        </div>
+
+        <!-- Equipment View -->
+        <div id="equipment-view" class="view">
+            <div class="card">
+                <form id="equipment-form">
+                    <div class="form-group">
+                        <label for="equipment-type">Equipment Type</label>
+                        <select id="equipment-type" required>
+                            <option value="Grinder">Grinder</option>
+                            <option value="Espresso Machine">Espresso Machine</option>
+                            <option value="Brewer">Brewer</option>
+                            <option value="Scale">Scale</option>
+                            <option value="Kettle">Kettle</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="equipment-name">Name / Model</label>
+                        <input type="text" id="equipment-name" placeholder="Niche Zero" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="equipment-brand">Brand</label>
+                        <input type="text" id="equipment-brand" placeholder="Niche">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="equipment-notes">Notes</label>
+                        <textarea id="equipment-notes" placeholder="Purchase date, settings, maintenance notes..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">Add Equipment</button>
+                </form>
+            </div>
+
+            <div id="equipment-list"></div>
+        </div>
+        </div>
+    </div>
+
+    <script>
+        // Data storage
+        let brews = [];
+        let beans = [];
+        let equipment = [];
+
+        // Load data on startup
+        function loadData() {
+            try {
+                const brewsData = localStorage.getItem('coffee-brews');
+                const beansData = localStorage.getItem('coffee-beans');
+                const equipmentData = localStorage.getItem('coffee-equipment');
+                
+                if (brewsData) {
+                    brews = JSON.parse(brewsData);
+                }
+                
+                if (beansData) {
+                    beans = JSON.parse(beansData);
+                }
+
+                if (equipmentData) {
+                    equipment = JSON.parse(equipmentData);
+                }
+            } catch (error) {
+                console.log('First time loading, starting fresh');
+            }
+            
+            updateBeanSelect();
+            updateGrinderSelect();
+            renderHistory();
+            renderBeans();
+            renderEquipment();
+        }
+
+        // Save data
+        function saveData() {
+            localStorage.setItem('coffee-brews', JSON.stringify(brews));
+            localStorage.setItem('coffee-beans', JSON.stringify(beans));
+            localStorage.setItem('coffee-equipment', JSON.stringify(equipment));
+        }
+
+        // Tab switching
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(`${tab}-view`).classList.add('active');
+            
+            if (tab === 'history') renderHistory();
+            if (tab === 'beans') renderBeans();
+            if (tab === 'equipment') renderEquipment();
+        }
+
+        // Toggle origin fields based on bean type
+        function toggleOriginFields() {
+            const beanType = document.getElementById('bean-type').value;
+            const singleOriginField = document.getElementById('single-origin-field');
+            const blendOriginField = document.getElementById('blend-origin-field');
+            const originSelect = document.getElementById('bean-origin-select');
+            const originText = document.getElementById('bean-origin-text');
+            
+            if (beanType === 'Single Origin') {
+                singleOriginField.style.display = 'block';
+                blendOriginField.style.display = 'none';
+                originSelect.required = true;
+                originText.required = false;
+                originText.value = '';
+            } else {
+                singleOriginField.style.display = 'none';
+                blendOriginField.style.display = 'block';
+                originSelect.required = false;
+                originText.required = false;
+                originSelect.value = '';
+            }
+        }
+
+        // Update bean select dropdown
+        function updateBeanSelect() {
+            const select = document.getElementById('bean-select');
+            select.innerHTML = '<option value="">Select a bean...</option>';
+            
+            beans.forEach((bean, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                const displayText = bean.origin 
+                    ? `${bean.name} (${bean.origin}) - ${bean.roaster}`
+                    : `${bean.name} - ${bean.roaster}`;
+                option.textContent = displayText;
+                select.appendChild(option);
+            });
+        }
+
+        // Update grinder select dropdown
+        function updateGrinderSelect() {
+            const select = document.getElementById('grinder-select');
+            select.innerHTML = '<option value="">Select a grinder...</option>';
+            
+            const grinders = equipment.filter(eq => eq.type === 'Grinder');
+            grinders.forEach((grinder, index) => {
+                const option = document.createElement('option');
+                option.value = grinder.id;
+                option.textContent = `${grinder.name}${grinder.brand ? ' - ' + grinder.brand : ''}`;
+                select.appendChild(option);
+            });
+        }
+
+        // Handle brew form submission
+        document.getElementById('brew-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const beanIndex = document.getElementById('bean-select').value;
+            if (!beanIndex) {
+                alert('Please select a coffee bean first');
+                return;
+            }
+
+            const grinderId = document.getElementById('grinder-select').value;
+            let grinderInfo = null;
+            if (grinderId) {
+                grinderInfo = equipment.find(eq => eq.id === parseInt(grinderId));
+            }
+            
+            const brew = {
+                id: Date.now(),
+                bean: beans[beanIndex],
+                grinder: grinderInfo,
+                dose: parseFloat(document.getElementById('dose').value),
+                grind: document.getElementById('grind').value,
+                method: document.getElementById('method').value,
+                rating: parseInt(document.getElementById('rating').value),
+                notes: document.getElementById('notes').value,
+                timestamp: new Date().toISOString()
+            };
+            
+            brews.unshift(brew);
+            saveData();
+            
+            document.getElementById('brew-form').reset();
+            alert('Brew logged successfully! ☕');
+        });
+
+        // Handle bean form submission
+        document.getElementById('bean-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const beanType = document.getElementById('bean-type').value;
+            const origin = beanType === 'Single Origin' 
+                ? document.getElementById('bean-origin-select').value 
+                : document.getElementById('bean-origin-text').value;
+            
+            const bean = {
+                id: Date.now(),
+                type: beanType,
+                name: document.getElementById('bean-name').value,
+                origin: origin || null,
+                roaster: document.getElementById('roaster').value,
+                roastDate: document.getElementById('roast-date').value,
+                roastLevel: document.getElementById('roast-level').value,
+                notes: document.getElementById('bean-notes').value
+            };
+            
+            beans.push(bean);
+            saveData();
+            
+            document.getElementById('bean-form').reset();
+            toggleOriginFields(); // Reset visibility
+            updateBeanSelect();
+            renderBeans();
+            alert('Bean added successfully! 🌱');
+        });
+
+        // Handle equipment form submission
+        document.getElementById('equipment-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const equipmentItem = {
+                id: Date.now(),
+                type: document.getElementById('equipment-type').value,
+                name: document.getElementById('equipment-name').value,
+                brand: document.getElementById('equipment-brand').value,
+                notes: document.getElementById('equipment-notes').value
+            };
+            
+            equipment.push(equipmentItem);
+            await saveData();
+            
+            document.getElementById('equipment-form').reset();
+            updateGrinderSelect();
+            renderEquipment();
+            alert('Equipment added successfully! 🔧');
+        });
+
+        // Render history
+        function renderHistory() {
+            const historyList = document.getElementById('history-list');
+            const totalBrews = document.getElementById('total-brews');
+            const avgRating = document.getElementById('avg-rating');
+            
+            totalBrews.textContent = brews.length;
+            
+            if (brews.length > 0) {
+                const avg = (brews.reduce((sum, b) => sum + b.rating, 0) / brews.length).toFixed(1);
+                avgRating.textContent = avg;
+            } else {
+                avgRating.textContent = '-';
+            }
+            
+            if (brews.length === 0) {
+                historyList.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📊</div>
+                        <div>No brews logged yet. Start tracking your coffee!</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Group brews by bean
+            const beanGroups = {};
+            brews.forEach(brew => {
+                const beanId = brew.bean.id;
+                if (!beanGroups[beanId]) {
+                    beanGroups[beanId] = {
+                        bean: brew.bean,
+                        brews: []
+                    };
+                }
+                beanGroups[beanId].brews.push(brew);
+            });
+            
+            // Render summary for each bean
+            historyList.innerHTML = Object.values(beanGroups).map(group => {
+                const totalBrewsForBean = group.brews.length;
+                const avgDose = (group.brews.reduce((sum, b) => sum + b.dose, 0) / totalBrewsForBean).toFixed(1);
+                const avgRating = (group.brews.reduce((sum, b) => sum + b.rating, 0) / totalBrewsForBean).toFixed(1);
+                
+                // Get most common grind setting
+                const grindCounts = {};
+                group.brews.forEach(b => {
+                    grindCounts[b.grind] = (grindCounts[b.grind] || 0) + 1;
+                });
+                const mostCommonGrind = Object.entries(grindCounts)
+                    .sort((a, b) => b[1] - a[1])[0][0];
+                
+                return `
+                    <div class="bean-summary">
+                        <div class="bean-summary-header">
+                            <div class="bean-summary-name">${group.bean.name}</div>
+                            <div class="bean-summary-count">${totalBrewsForBean} ${totalBrewsForBean === 1 ? 'Brew' : 'Brews'}</div>
+                        </div>
+                        <div class="bean-summary-stats">
+                            <div class="summary-stat">
+                                <div class="summary-stat-value">${avgDose}g</div>
+                                <div class="summary-stat-label">Avg Dose</div>
+                            </div>
+                            <div class="summary-stat">
+                                <div class="summary-stat-value">${mostCommonGrind}</div>
+                                <div class="summary-stat-label">Common Grind</div>
+                            </div>
+                            <div class="summary-stat">
+                                <div class="summary-stat-value">${avgRating} ⭐</div>
+                                <div class="summary-stat-label">Avg Rating</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Calculate days since roast
+        function getDaysSinceRoast(roastDate) {
+            if (!roastDate) return null;
+            const roast = new Date(roastDate);
+            const today = new Date();
+            const diffTime = Math.abs(today - roast);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            return diffDays;
+        }
+
+        // Get freshness status
+        function getFreshnessStatus(days) {
+            if (!days) return { class: '', text: '' };
+            if (days <= 14) return { class: 'freshness-peak', text: 'Peak' };
+            if (days <= 30) return { class: 'freshness-good', text: 'Good' };
+            if (days <= 60) return { class: 'freshness-aging', text: 'Aging' };
+            return { class: 'freshness-old', text: 'Old' };
+        }
+
+        // Get brew stats for a bean
+        function getBeanStats(bean) {
+            const beanBrews = brews.filter(b => b.bean.id === bean.id);
+            const totalBrews = beanBrews.length;
+            const avgDose = totalBrews > 0 
+                ? (beanBrews.reduce((sum, b) => sum + b.dose, 0) / totalBrews).toFixed(1)
+                : '-';
+            
+            return { totalBrews, avgDose };
+        }
+
+        // Render beans
+        function renderBeans() {
+            const beansList = document.getElementById('beans-list');
+            
+            if (beans.length === 0) {
+                beansList.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🌱</div>
+                        <div>No beans added yet. Add your first coffee bean!</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            beansList.innerHTML = beans.map((bean, index) => {
+                const daysOld = getDaysSinceRoast(bean.roastDate);
+                const freshness = getFreshnessStatus(daysOld);
+                const stats = getBeanStats(bean);
+                
+                return `
+                <div class="bean-item">
+                    <div class="bean-name">${bean.name}</div>
+                    ${bean.type ? `<div class="bean-info"><strong>Type:</strong> ${bean.type}</div>` : ''}
+                    ${bean.origin ? `<div class="bean-info"><strong>Origin:</strong> ${bean.origin}</div>` : ''}
+                    ${bean.roaster ? `<div class="bean-info"><strong>Roaster:</strong> ${bean.roaster}</div>` : ''}
+                    ${bean.roastLevel ? `<div class="bean-info"><strong>Roast:</strong> ${bean.roastLevel}</div>` : ''}
+                    ${bean.notes ? `<div class="bean-info"><strong>Notes:</strong> ${bean.notes}</div>` : ''}
+                    ${daysOld ? `<div class="days-since-roast">Roasted ${daysOld} days ago</div>` : ''}
+                    ${freshness.text ? `<span class="freshness-badge ${freshness.class}">${freshness.text}</span>` : ''}
+                    <div class="bean-stats">
+                        <div class="bean-stat">
+                            <div class="bean-stat-value">${stats.totalBrews}</div>
+                            <div class="bean-stat-label">Brews</div>
+                        </div>
+                        <div class="bean-stat">
+                            <div class="bean-stat-value">${stats.avgDose}g</div>
+                            <div class="bean-stat-label">Avg Dose</div>
+                        </div>
+                    </div>
+                    <button class="delete-btn" onclick="deleteBean(${index})">Delete Bean</button>
+                </div>
+            `}).join('');
+        }
+
+        // Render equipment
+        function renderEquipment() {
+            const equipmentList = document.getElementById('equipment-list');
+            
+            if (equipment.length === 0) {
+                equipmentList.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🔧</div>
+                        <div>No equipment added yet. Add your coffee gear!</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            equipmentList.innerHTML = equipment.map((item, index) => `
+                <div class="equipment-item">
+                    <div class="equipment-type">${item.type}</div>
+                    <div class="equipment-name">${item.name}</div>
+                    ${item.brand ? `<div class="equipment-info"><strong>Brand:</strong> ${item.brand}</div>` : ''}
+                    ${item.notes ? `<div class="equipment-info"><strong>Notes:</strong> ${item.notes}</div>` : ''}
+                    <button class="delete-btn" onclick="deleteEquipment(${index})">Delete Equipment</button>
+                </div>
+            `).join('');
+        }
+
+        // Delete equipment
+        async function deleteEquipment(index) {
+            if (confirm('Are you sure you want to delete this equipment?')) {
+                equipment.splice(index, 1);
+                await saveData();
+                updateGrinderSelect();
+                renderEquipment();
+            }
+        }
+
+        // Delete bean
+        async function deleteBean(index) {
+            if (confirm('Are you sure you want to delete this bean?')) {
+                beans.splice(index, 1);
+                await saveData();
+                updateBeanSelect();
+                renderBeans();
+            }
+        }
+
+        // Initialize app
+        loadData();
+        toggleOriginFields(); // Set initial state
+    </script>
+</body>
+</html>
